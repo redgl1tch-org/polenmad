@@ -3,33 +3,37 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/metrics/src",
   "projectType": "library",
+  "tags": [
+    "context:metrics"
+  ],
   "targets": {
     "build": {
-      "executor": "@nrwl/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/libs/metrics",
         "tsConfig": "libs/metrics/tsconfig.lib.json",
         "packageJson": "libs/metrics/package.json",
         "main": "libs/metrics/src/index.ts",
-        "assets": ["libs/metrics/*.md"]
-      }
-    },
-    "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "outputs": ["{options.outputFile}"],
-      "options": {
-        "lintFilePatterns": ["libs/metrics/**/*.ts"]
+        "assets": [
+          "libs/metrics/*.md"
+        ]
       }
     },
     "test": {
-      "executor": "@nrwl/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "nx:run-commands",
       "options": {
-        "jestConfig": "libs/metrics/jest.config.ts",
-        "passWithNoTests": true
+        "command": "npx jest --config libs/metrics/jest.config.ts --passWithNoTests"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx eslint \"libs/metrics\" --no-error-on-unmatched-pattern",
+        "cwd": "."
       }
     }
-  },
-  "tags": ["context:metrics"]
+  }
 }

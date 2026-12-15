@@ -1,11 +1,12 @@
-<ng-container *ngIf="alergies$ | async as allergies">
+@if (alergies$ | async; as allergies) {
   <div class="container mx-auto px-4" *transloco="let t; read: 'pollen'">
     <h1>{{ t('METRICS__TITLE') }}</h1>
     <div class="grid grid-cols-2 gap-4">
-      <polenmad-metric-card
-        *ngFor="let entry of allergies"
-        [entry]="entry"
-      ></polenmad-metric-card>
+      @for (entry of allergies; track entry) {
+        <polenmad-metric-card
+          [entry]="entry"
+        ></polenmad-metric-card>
+      }
     </div>
   </div>
-</ng-container>
+}

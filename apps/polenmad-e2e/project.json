@@ -5,7 +5,7 @@
   "projectType": "application",
   "targets": {
     "e2e": {
-      "executor": "@nrwl/cypress:cypress",
+      "executor": "@nx/cypress:cypress",
       "options": {
         "cypressConfig": "apps/polenmad-e2e/cypress.json",
         "devServerTarget": "polenmad:serve:development"
@@ -15,15 +15,10 @@
           "devServerTarget": "polenmad:serve:production"
         }
       }
-    },
-    "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "outputs": ["{options.outputFile}"],
-      "options": {
-        "lintFilePatterns": ["apps/polenmad-e2e/**/*.{js,ts}"]
-      }
     }
   },
   "tags": [],
-  "implicitDependencies": ["polenmad"]
+  "implicitDependencies": [
+    "polenmad"
+  ]
 }

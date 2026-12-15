@@ -17,10 +17,11 @@ import { SetCatcherRegion, TogglePollenType } from '../state/settings.actions';
 import { SettingsState } from '../state/settings.state';
 
 @Component({
-  selector: 'polenmad-settings-layout',
-  templateUrl: './settings-layout.component.html',
-  styleUrls: ['./settings-layout.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'polenmad-settings-layout',
+    templateUrl: './settings-layout.component.html',
+    styleUrls: ['./settings-layout.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class SettingsLayoutComponent implements OnInit {
   settingsForm!: FormGroup;

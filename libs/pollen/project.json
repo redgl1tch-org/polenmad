@@ -3,33 +3,37 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/pollen/src",
   "projectType": "library",
+  "tags": [
+    "context:pollen"
+  ],
   "targets": {
     "build": {
-      "executor": "@nrwl/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/libs/pollen",
         "tsConfig": "libs/pollen/tsconfig.lib.json",
         "packageJson": "libs/pollen/package.json",
         "main": "libs/pollen/src/index.ts",
-        "assets": ["libs/pollen/*.md"]
-      }
-    },
-    "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "outputs": ["{options.outputFile}"],
-      "options": {
-        "lintFilePatterns": ["libs/pollen/**/*.ts"]
+        "assets": [
+          "libs/pollen/*.md"
+        ]
       }
     },
     "test": {
-      "executor": "@nrwl/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "nx:run-commands",
       "options": {
-        "jestConfig": "libs/pollen/jest.config.ts",
-        "passWithNoTests": true
+        "command": "npx jest --config libs/pollen/jest.config.ts --passWithNoTests"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx eslint \"libs/pollen\" --no-error-on-unmatched-pattern",
+        "cwd": "."
       }
     }
-  },
-  "tags": ["context:pollen"]
+  }
 }

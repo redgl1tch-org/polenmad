@@ -1,13 +1,11 @@
-<tui-island
-  size="l"
-  textAlign="center"
-  [hoverable]="true"
+<div
+  tuiCardLarge
   *transloco="let t; read: 'pollen'"
 >
   <h3 class="tui-island__title">{{ t(metric.name) }}</h3>
   <div class="tui-island__content">
     <figure class="tui-island__figure">
-      <tui-avatar [avatarUrl]="metric.icon"></tui-avatar>
+      <span [tuiAvatar]="metric.icon"></span>
     </figure>
     <div>
       <p class="tui-island__title">{{ metric.value.units }}</p>
@@ -23,12 +21,12 @@
         }"
       >
         {{ metric.value.level | pollenLevel }}
-        <tui-tooltip
-          [content]="metric.value.count + ' gp/m³'"
-          direction="right"
-          size="s"
-        ></tui-tooltip>
+        <tui-icon
+          icon="@tui.info"
+          [tuiTooltip]="metric.value.count + ' gp/m³'"
+          tuiHintDirection="end"
+        ></tui-icon>
       </p>
     </div>
   </div>
-</tui-island>
+</div>

@@ -19,18 +19,21 @@ export class MetricsState {
     return state.metrics;
   }
 
-  @Selector([SettingsState])
-  static alergies(state: MetricsStateModel, settings: SettingsStateModel) {
+  @Selector([MetricsState.metrics, SettingsState.pollenTypes])
+  static alergies(
+    metrics: MetricsStateModel['metrics'],
+    pollenTypeSettings: SettingsStateModel['pollenTypes']
+  ) {
     const sortLevelCriteria = new Map<PollenLevelType, number>([
       ['very_high', 0],
       ['high', 1],
       ['medium', 2],
       ['low', 3],
     ]);
-    const pollenTypes = settings.pollenTypes
+    const pollenTypes = (pollenTypeSettings ?? [])
       .filter((pollenType) => pollenType.active)
       .map((pollenType) => pollenType.type);
-    return state.metrics.entries
+    return (metrics?.entries ?? [])
       .filter((entry) => pollenTypes.includes(entry.value.type))
       .sort((a, b) => {
         const aLevel = sortLevelCriteria.get(a.value.polllenGrains.level) ?? 3;

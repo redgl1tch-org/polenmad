@@ -1,20 +1,22 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TuiAvatarModule, TuiIslandModule } from '@taiga-ui/kit';
+import { TuiAvatar } from '@taiga-ui/kit';
+import { TuiCardLarge } from '@taiga-ui/layout';
+import { TuiIcon, TuiHint } from '@taiga-ui/core';
+import { TuiTooltip } from '@taiga-ui/kit';
 
 import { MetricCardComponent } from './components/metric-card/metric-card.component';
-import { TranslocoModule } from '@ngneat/transloco';
+import { TranslocoModule } from '@jsverse/transloco';
 import { PollenLevelPipe } from './pipes/pollen-level.pipe';
-import { TuiTooltipModule } from '@taiga-ui/core';
 
-const TAIGA_MODULES = [TuiIslandModule, TuiAvatarModule, TuiTooltipModule];
+const TAIGA_IMPORTS = [TuiCardLarge, TuiAvatar, TuiIcon, TuiTooltip, ...TuiHint];
 
 const COMPONENTS = [MetricCardComponent];
 const PIPES = [PollenLevelPipe];
 
 @NgModule({
   declarations: [...COMPONENTS, ...PIPES],
-  imports: [CommonModule, ...TAIGA_MODULES, TranslocoModule],
+  imports: [CommonModule, ...TAIGA_IMPORTS, TranslocoModule],
   exports: [...COMPONENTS, ...PIPES],
 })
 export class MetricsModule {}

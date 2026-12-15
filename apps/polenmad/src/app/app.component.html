@@ -1,23 +1,6 @@
-<tui-root *transloco="let t" class="pb-12">
-  <!-- content of your app -->
+<tui-root class="pb-12">
   <polenmad-header></polenmad-header>
   <polenmad-tabs></polenmad-tabs>
   <router-outlet></router-outlet>
   <polenmad-footer></polenmad-footer>
-  <!--
-   If you need, you can add something between Taiga portal layers:
-  -->
-  <ng-container ngProjectAs="tuiOverContent"> </ng-container>
-  <ng-container ngProjectAs="tuiOverDialogs">
-    <!-- Content over dialogs -->
-  </ng-container>
-  <ng-container ngProjectAs="tuiOverNotifications">
-    <!-- Content over notifications -->
-  </ng-container>
-  <ng-container ngProjectAs="tuiOverPortals">
-    <!-- Content over dropdowns -->
-  </ng-container>
-  <ng-container ngProjectAs="tuiOverHints">
-    <!-- Content over hints -->
-  </ng-container>
 </tui-root>

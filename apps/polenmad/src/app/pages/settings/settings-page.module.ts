@@ -4,20 +4,23 @@ import { CommonModule } from '@angular/common';
 import { SettingsPageRoutingModule } from './settings-page-routing.module';
 import { SettingsLayoutComponent } from './layout/settings-layout.component';
 import { NgxsModule } from '@ngxs/store';
-import { TranslocoModule } from '@ngneat/transloco';
-import {
-  TuiCheckboxLabeledModule,
-  TuiDataListWrapperModule,
-  TuiSelectModule,
-} from '@taiga-ui/kit';
+import { TranslocoModule } from '@jsverse/transloco';
+import { TuiSelect, TuiChevron } from '@taiga-ui/kit';
 import { ReactiveFormsModule } from '@angular/forms';
-import { TuiDataListModule } from '@taiga-ui/core';
+import {
+  TuiDataList,
+  TuiLabel,
+  TuiTextfield,
+  TuiCheckbox,
+} from '@taiga-ui/core';
 
-const TAIGA_MODULES = [
-  TuiCheckboxLabeledModule,
-  TuiSelectModule,
-  TuiDataListWrapperModule,
-  TuiDataListModule,
+const TAIGA_IMPORTS = [
+  ...TuiSelect,
+  TuiChevron,
+  ...TuiDataList,
+  ...TuiTextfield,
+  TuiLabel,
+  TuiCheckbox,
 ];
 
 @NgModule({
@@ -28,7 +31,7 @@ const TAIGA_MODULES = [
     TranslocoModule,
     NgxsModule.forFeature(),
     SettingsPageRoutingModule,
-    ...TAIGA_MODULES,
+    ...TAIGA_IMPORTS,
   ],
 })
 export class SettingsPageModule {}

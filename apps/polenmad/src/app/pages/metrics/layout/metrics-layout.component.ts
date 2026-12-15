@@ -6,10 +6,11 @@ import { RetrieveMetrics } from '../state/metrics.actions';
 import { MetricsState } from '../state/metrics.state';
 
 @Component({
-  selector: 'polenmad-metrics-layout',
-  templateUrl: './metrics-layout.component.html',
-  styleUrls: ['./metrics-layout.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'polenmad-metrics-layout',
+    templateUrl: './metrics-layout.component.html',
+    styleUrls: ['./metrics-layout.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class MetricsLayoutComponent implements OnInit {
   @Select(MetricsState.alergies)

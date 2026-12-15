@@ -1,16 +1,14 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TabsComponent } from './tabs.component';
-import { TuiTabsModule } from '@taiga-ui/kit';
-import { TuiSvgModule } from '@taiga-ui/core';
+import { TuiTabs } from '@taiga-ui/kit';
+import { TuiIcon } from '@taiga-ui/core';
 import { RouterModule } from '@angular/router';
-import { TranslocoModule } from '@ngneat/transloco';
-
-const TUI_MODULES = [TuiTabsModule, TuiSvgModule];
+import { TranslocoModule } from '@jsverse/transloco';
 
 @NgModule({
   declarations: [TabsComponent],
-  imports: [CommonModule, RouterModule, TranslocoModule, ...TUI_MODULES],
+  imports: [CommonModule, RouterModule, TranslocoModule, TuiIcon, ...TuiTabs],
   exports: [TabsComponent],
 })
 export class TabsModule {}

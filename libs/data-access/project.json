@@ -4,24 +4,20 @@
   "projectType": "library",
   "sourceRoot": "libs/data-access/src",
   "prefix": "polenmad",
+  "tags": [],
   "targets": {
     "test": {
-      "executor": "@nrwl/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/data-access"],
+      "executor": "nx:run-commands",
       "options": {
-        "jestConfig": "libs/data-access/jest.config.ts",
-        "passWithNoTests": true
+        "command": "npx jest --config libs/data-access/jest.config.ts --passWithNoTests"
       }
     },
     "lint": {
-      "executor": "@nrwl/linter:eslint",
+      "executor": "nx:run-commands",
       "options": {
-        "lintFilePatterns": [
-          "libs/data-access/src/**/*.ts",
-          "libs/data-access/src/**/*.html"
-        ]
+        "command": "npx eslint \"libs/data-access\" --no-error-on-unmatched-pattern",
+        "cwd": "."
       }
     }
-  },
-  "tags": []
+  }
 }

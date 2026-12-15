@@ -4,10 +4,15 @@
   "projectType": "application",
   "sourceRoot": "apps/polenmad/src",
   "prefix": "polenmad",
+  "tags": [
+    "app:pollenmad"
+  ],
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:browser",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/polenmad",
         "index": "apps/polenmad/src/index.html",
@@ -27,9 +32,9 @@
         "styles": [
           "apps/polenmad/src/reset.css",
           "apps/polenmad/src/styles.scss",
-          "node_modules/@taiga-ui/styles/taiga-ui-global.less",
-          "node_modules/@taiga-ui/core/styles/taiga-ui-theme.less",
-          "node_modules/@taiga-ui/core/styles/taiga-ui-fonts.less"
+          "node_modules/@taiga-ui/legacy/styles/taiga-ui-global.less",
+          "node_modules/@taiga-ui/styles/taiga-ui-theme.less",
+          "node_modules/@taiga-ui/styles/taiga-ui-fonts.less"
         ],
         "scripts": []
       },
@@ -70,16 +75,17 @@
       "executor": "@angular-devkit/build-angular:dev-server",
       "configurations": {
         "production": {
-          "browserTarget": "polenmad:build:production"
+          "buildTarget": "polenmad:build:production"
         },
         "development": {
-          "browserTarget": "polenmad:build:development"
+          "buildTarget": "polenmad:build:development"
         }
       },
       "defaultConfiguration": "development",
       "options": {
         "proxyConfig": "apps/polenmad/proxy.conf.json"
-      }
+      },
+      "continuous": true
     },
     "deploy": {
       "executor": "angular-cli-ghpages:deploy",
@@ -93,26 +99,21 @@
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
-        "browserTarget": "polenmad:build"
-      }
-    },
-    "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "options": {
-        "lintFilePatterns": [
-          "apps/polenmad/src/**/*.ts",
-          "apps/polenmad/src/**/*.html"
-        ]
+        "buildTarget": "polenmad:build"
       }
     },
     "test": {
-      "executor": "@nrwl/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/apps/polenmad"],
+      "executor": "nx:run-commands",
       "options": {
-        "jestConfig": "apps/polenmad/jest.config.ts",
-        "passWithNoTests": true
+        "command": "npx jest --config apps/polenmad/jest.config.ts --passWithNoTests"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx eslint \"apps/polenmad\" --no-error-on-unmatched-pattern",
+        "cwd": "."
       }
     }
-  },
-  "tags": ["app:pollenmad"]
+  }
 }

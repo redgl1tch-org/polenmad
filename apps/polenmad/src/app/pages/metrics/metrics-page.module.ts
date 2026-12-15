@@ -6,7 +6,7 @@ import { MetricsPageRoutingModule } from './metrics-page-routing.module';
 import { MetricsLayoutComponent } from './layout/metrics-layout.component';
 import { MetricsModule } from '../../modules/metrics/metrics.module';
 import { MetricsState } from './state/metrics.state';
-import { TranslocoModule } from '@ngneat/transloco';
+import { TranslocoModule } from '@jsverse/transloco';
 
 const OWN_MODULES = [MetricsModule];
 

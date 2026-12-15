@@ -3,43 +3,40 @@
     <div class="container px-4 pt-5">
       <h1>{{ t('settings.POLLEN_TYPES__TITLE') }}</h1>
       <div formArrayName="pollenTypes" class="grid grid-cols-2">
-        <ng-container
-          *ngFor="let pollenTypeForm of pollenTypes.controls; let i = index"
-          [formGroupName]="i"
-        >
-          <div>
-            <tui-checkbox-labeled
-              size="l"
-              formControlName="active"
-              class="mt-5"
-              (click)="onPollenTypeChanges(pollenTypeForm.value.type)"
-            >
+        @for (pollenTypeForm of pollenTypes.controls; track pollenTypeForm; let i = $index) {
+          <ng-container [formGroupName]="i">
+            <label tuiLabel class="mt-5">
+              <input
+                tuiCheckbox
+                type="checkbox"
+                formControlName="active"
+                (click)="onPollenTypeChanges(pollenTypeForm.value.type)"
+              />
               {{ t('pollen.' + pollenTypeForm.value.name) }}
-            </tui-checkbox-labeled>
-          </div>
-        </ng-container>
+            </label>
+          </ng-container>
+        }
       </div>
     </div>
     <div class="container mx-auto px-4 pt-5">
       <h1>{{ t('settings.CATCHER_REGION__TITLE') }}</h1>
-      <tui-select
-        formControlName="region"
-        [valueContent]="t('pollen.' + regionLabel)"
-      >
-        Región
+      <tui-textfield tuiChevron [content]="t('pollen.' + regionLabel)">
+        <label tuiLabel>Región</label>
+        <input tuiSelect formControlName="region" />
         <ng-template tuiDataList>
           <tui-data-list>
-            <button
-              *ngFor="let region of catcherRegionOptions"
-              tuiOption
-              [value]="region.type"
-              (click)="onCatcherRegionChanges()"
-            >
-              {{ t('pollen.' + region.name) }}
-            </button>
+            @for (region of catcherRegionOptions; track region) {
+              <button
+                tuiOption
+                [value]="region.type"
+                (click)="onCatcherRegionChanges()"
+              >
+                {{ t('pollen.' + region.name) }}
+              </button>
+            }
           </tui-data-list>
         </ng-template>
-      </tui-select>
+      </tui-textfield>
     </div>
   </form>
 </ng-container>

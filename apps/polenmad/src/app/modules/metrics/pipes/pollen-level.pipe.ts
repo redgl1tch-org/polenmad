@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { TranslocoService } from '@ngneat/transloco';
+import { TranslocoService } from '@jsverse/transloco';
 import { PollenLevelType } from '@polenmad/data-access';
 
 const POLLEN_LEVEL_I18N_MAP = new Map<PollenLevelType, string>([
@@ -10,7 +10,8 @@ const POLLEN_LEVEL_I18N_MAP = new Map<PollenLevelType, string>([
 ]);
 
 @Pipe({
-  name: 'pollenLevel',
+    name: 'pollenLevel',
+    standalone: false
 })
 export class PollenLevelPipe implements PipeTransform {
   constructor(private readonly transloco: TranslocoService) {}

@@ -1,22 +1,32 @@
 import { HttpClient } from '@angular/common/http';
 import {
+  DefaultFallbackStrategy,
+  DefaultInterceptor,
+  DefaultMissingHandler,
+  DefaultTranspiler,
+  TRANSLOCO_CONFIG,
+  TRANSLOCO_FALLBACK_STRATEGY,
+  TRANSLOCO_INTERCEPTOR,
   TRANSLOCO_LOADER,
+  TRANSLOCO_MISSING_HANDLER,
+  TRANSLOCO_SCOPE,
+  TRANSLOCO_TRANSPILER,
   Translation,
   TranslocoLoader,
-  TRANSLOCO_CONFIG,
-  translocoConfig,
+  TranslocoLoaderData,
   TranslocoModule,
-  TRANSLOCO_SCOPE,
-} from '@ngneat/transloco';
-import { Injectable, NgModule } from '@angular/core';
+  translocoConfig,
+} from '@jsverse/transloco';
+import { Injectable, NgModule, inject } from '@angular/core';
 import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class TranslocoHttpLoader implements TranslocoLoader {
-  constructor(private http: HttpClient) {}
+  private readonly http = inject(HttpClient);
 
-  getTranslation(lang: string) {
-    return this.http.get<Translation>(`assets/i18n/${lang}.json`);
+  getTranslation(lang: string, _data?: TranslocoLoaderData) {
+    // lang is "es" for root or "pollen/es" for scopes
+    return this.http.get<Translation>(`/assets/i18n/${lang}.json`);
   }
 }
 
@@ -28,10 +38,20 @@ export class TranslocoHttpLoader implements TranslocoLoader {
       useValue: translocoConfig({
         availableLangs: ['en', 'es'],
         defaultLang: 'es',
+        fallbackLang: 'es',
+        reRenderOnLangChange: true,
         prodMode: environment.production,
       }),
     },
     { provide: TRANSLOCO_LOADER, useClass: TranslocoHttpLoader },
+    { provide: TRANSLOCO_TRANSPILER, useClass: DefaultTranspiler },
+    { provide: TRANSLOCO_MISSING_HANDLER, useClass: DefaultMissingHandler },
+    { provide: TRANSLOCO_INTERCEPTOR, useClass: DefaultInterceptor },
+    {
+      provide: TRANSLOCO_FALLBACK_STRATEGY,
+      useClass: DefaultFallbackStrategy,
+      deps: [TRANSLOCO_CONFIG],
+    },
     { provide: TRANSLOCO_SCOPE, useValue: 'pollen', multi: true },
     { provide: TRANSLOCO_SCOPE, useValue: 'settings', multi: true },
     { provide: TRANSLOCO_SCOPE, useValue: 'about', multi: true },

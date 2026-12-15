@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { TuiDialogModule, TuiRootModule } from '@taiga-ui/core';
+import { provideTaiga, TuiRoot } from '@taiga-ui/core';
 import { DataAccessModule } from '@polenmad/data-access';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { NgxsModule } from '@ngxs/store';
 import { NgxsStoragePluginModule } from '@ngxs/storage-plugin';
 import { NgxsReduxDevtoolsPluginModule } from '@ngxs/devtools-plugin';
@@ -20,13 +20,13 @@ import { SettingsState } from './pages/settings/state/settings.state';
 import { FooterModule } from './components/footer/footer.module';
 
 const OWN_MODULES = [HeaderModule, TabsModule, FooterModule];
-const TAIGA_MODULES = [TuiRootModule, TuiDialogModule];
+const TAIGA_IMPORTS = [TuiRoot];
 
 const NGXS_MODULES = [
   NgxsModule.forRoot([SettingsState], {
     developmentMode: !environment.production,
   }),
-  NgxsStoragePluginModule.forRoot({ key: [SettingsState] }),
+  NgxsStoragePluginModule.forRoot({ keys: [SettingsState] }),
   NgxsReduxDevtoolsPluginModule.forRoot({ disabled: environment.production }),
 ];
 
@@ -35,18 +35,22 @@ const NGXS_MODULES = [
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
-    HttpClientModule,
     ReactiveFormsModule,
     DataAccessModule.forRoot({
       strategy: environment.production ? 'mock' : 'mock',
     }),
     ...NGXS_MODULES,
-    ...TAIGA_MODULES,
+    ...TAIGA_IMPORTS,
     ...OWN_MODULES,
     TranslocoRootModule,
     AppRoutingModule,
   ],
-  providers: [],
+  providers: [
+    provideHttpClient(withInterceptorsFromDi()),
+    // App chrome uses light surfaces; lock theme so OS dark mode doesn't
+    // apply white text on those backgrounds.
+    provideTaiga({ mode: 'light' }),
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

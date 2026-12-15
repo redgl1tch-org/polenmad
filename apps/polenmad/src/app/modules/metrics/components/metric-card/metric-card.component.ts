@@ -18,10 +18,11 @@ interface MetricConfig {
 }
 
 @Component({
-  selector: 'polenmad-metric-card',
-  templateUrl: './metric-card.component.html',
-  styleUrls: ['./metric-card.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'polenmad-metric-card',
+    templateUrl: './metric-card.component.html',
+    styleUrls: ['./metric-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class MetricCardComponent implements OnInit {
   @Input()

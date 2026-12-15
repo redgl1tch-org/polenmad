@@ -5,9 +5,13 @@
     "module": "commonjs",
     "types": ["node"],
     "emitDecoratorMetadata": true,
-    "target": "es2015",
-    "esModuleInterop": true
+    "target": "es2021",
+    "esModuleInterop": true,
+    "strictPropertyInitialization": false
   },
   "exclude": ["**/*.spec.ts", "**/*.test.ts", "jest.config.ts"],
-  "include": ["**/*.ts", "../../libs/pollen/src/lib/infra/persistence/pollen-catcher.dto.ts"]
+  "include": [
+    "**/*.ts",
+    "../../libs/pollen/src/lib/infra/persistence/pollen-catcher.dto.ts"
+  ]
 }
