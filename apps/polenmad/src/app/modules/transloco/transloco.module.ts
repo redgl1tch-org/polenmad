@@ -1,3 +1,4 @@
+import { PlatformLocation } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import {
   DefaultFallbackStrategy,
@@ -23,10 +24,11 @@ import { environment } from '../../../environments/environment';
 @Injectable({ providedIn: 'root' })
 export class TranslocoHttpLoader implements TranslocoLoader {
   private readonly http = inject(HttpClient);
+  private readonly platformLocation = inject(PlatformLocation);
 
   getTranslation(lang: string, _data?: TranslocoLoaderData) {
-    // lang is "es" for root or "pollen/es" for scopes
-    return this.http.get<Translation>(`/assets/i18n/${lang}.json`);
+    const base = this.platformLocation.getBaseHrefFromDOM().replace(/\/$/, '');
+    return this.http.get<Translation>(`${base}/assets/i18n/${lang}.json`);
   }
 }
 
