@@ -7,7 +7,21 @@ module.exports = {
     ...createGlobPatternsForDependencies(__dirname),
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        cielo: '#E7EEF4',
+        piedra: '#D5DEE7',
+        tinta: '#152033',
+        azul: '#2F5F8A',
+        polen: '#C8922A',
+        niebla: '#F7FAFC',
+        'muy-alto': '#B33A2B',
+      },
+      fontFamily: {
+        display: ['Archivo', 'system-ui', 'sans-serif'],
+        sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 };

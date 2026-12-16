@@ -1,8 +1,22 @@
+@use './styles/tokens';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  background: var(--color-cielo);
+  color: var(--color-tinta);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+}
+
 h1 {
   font-size: 1.5rem;
   margin-top: 1rem;
