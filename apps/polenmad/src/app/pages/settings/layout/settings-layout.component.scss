@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+[role='tab']:focus-visible {
+  outline: 2px solid var(--color-azul-estacion);
+  outline-offset: 2px;
+}

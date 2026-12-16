@@ -12,6 +12,8 @@ import { SettingsState } from '../state/settings.state';
 
 const EXCLUDED_TYPES = new Set<PollenCategoryType>(['todos', 'unknown']);
 
+export type SettingsTab = 'pollen' | 'region';
+
 @Component({
   selector: 'polenmad-settings-layout',
   templateUrl: './settings-layout.component.html',
@@ -19,6 +21,8 @@ const EXCLUDED_TYPES = new Set<PollenCategoryType>(['todos', 'unknown']);
   standalone: false,
 })
 export class SettingsLayoutComponent {
+  activeTab: SettingsTab = 'pollen';
+
   readonly categories: PollenCategoryConfig[] = Array.from(
     PollenCategoriesConfigMap.values()
   ).filter((config) => !EXCLUDED_TYPES.has(config.type));
@@ -26,6 +30,10 @@ export class SettingsLayoutComponent {
   readonly catcherRegions = Array.from(CatcherRegionConfigMap.values());
 
   constructor(private readonly store: Store) {}
+
+  selectTab(tab: SettingsTab) {
+    this.activeTab = tab;
+  }
 
   isActive(type: PollenCategoryType): boolean {
     return (

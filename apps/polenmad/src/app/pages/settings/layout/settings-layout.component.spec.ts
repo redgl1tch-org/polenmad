@@ -33,4 +33,11 @@ describe('SettingsLayoutComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('switches active tab', () => {
+    expect(component.activeTab).toBe('pollen');
+    component.selectTab('region');
+    expect(component.activeTab).toBe('region');
+  });
 });
+
