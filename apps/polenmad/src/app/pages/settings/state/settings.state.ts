@@ -1,7 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Action, Selector, State, StateContext } from '@ngxs/store';
 import { updateItem, patch, append } from '@ngxs/store/operators';
-import { SetCatcherRegion, TogglePollenType } from './settings.actions';
+import {
+  CompleteOnboarding,
+  SetCatcherRegion,
+  TogglePollenType,
+} from './settings.actions';
 import { SETTINGS_STATE__DEFAULTS } from './settings.defaults';
 import { PollenTypeSettings, SettingsStateModel } from './settings.model';
 
@@ -19,6 +23,11 @@ export class SettingsState {
   @Selector()
   static region(state: SettingsStateModel) {
     return state.region;
+  }
+
+  @Selector()
+  static onboardingComplete(state: SettingsStateModel) {
+    return state.onboardingComplete === true;
   }
 
   @Action(TogglePollenType)
@@ -56,5 +65,10 @@ export class SettingsState {
         region: action.region,
       })
     );
+  }
+
+  @Action(CompleteOnboarding)
+  completeOnboarding(ctx: StateContext<SettingsStateModel>) {
+    ctx.setState(patch({ onboardingComplete: true }));
   }
 }

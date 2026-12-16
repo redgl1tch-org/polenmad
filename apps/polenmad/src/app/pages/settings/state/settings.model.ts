@@ -11,4 +11,5 @@ export interface PollenTypeSettings {
 export interface SettingsStateModel {
   pollenTypes: PollenTypeSettings[];
   region: PollenCatcherRegionType;
+  onboardingComplete: boolean;
 }
