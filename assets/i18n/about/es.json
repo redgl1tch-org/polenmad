@@ -1,5 +1,9 @@
 {
-  "WHY_THIS_APP__SECTION": "<h1>🤔 ¿Por qué esta App?</h1><p class='text-justify'>Debido a los ❌ <i>'Problemas Técnicos'</i> que alega la Comunidad de Madrid, el servicio de alertas de la <i> Red PALINOCAM </i> está fuera de servicio.<p class='text-justify'>Lo tedioso que es entrar a la web 🤯, descargar los PDF de los reportes y rezar por que los datos estén más o menos actualizados, hizo que me decidiera a desarrollar esta App 💪🚀</p>",
-  "HOW_IT_WORKS__SECTION": "<h1>ℹ️ ¿Cómo funciona?</h1><p class='text-justify'>Esta aplicación Web ofrece de una manera ✨ sencilla y transparente la información reportada por los captadores de polen.</p><p class='text-justify'>En los entresijos del servicio, descarga, trata y da formato a los datos de los PDF de la web y los expone expone en una API pública que es consumida por esta relinda web 🥰</p>",
-  "GREETINGS__SECTION": "<h1>🎉 Reconocimientos</h1><ul class='list-disc list-inside'><li>Iconos del autor<b class='underline decoration-purple-500 text-base font-bold'><a href='https://www.flaticon.es/autores/freepik'> Freepik </a></b>de la web <i>Flaticon</i></li></ul>"
+  "WHY_TITLE": "Por qué esta app",
+  "WHY_BODY": "El servicio de alertas de la Red PALINOCAM lleva tiempo fuera de servicio. Entrar en la web oficial, descargar PDFs y cruzar los dedos por datos actualizados es un mal flujo. Por eso existe PolenMAD.",
+  "HOW_TITLE": "Cómo funciona",
+  "HOW_BODY": "PolenMAD muestra de forma sencilla la información de los captadores de polen. Detrás, un servicio descarga y formatea los reportes PDF y los expone en una API pública que consume esta web.",
+  "CREDITS_TITLE": "Créditos",
+  "CREDITS_ICONS": "Iconos de árbol: Freepik (Flaticon).",
+  "DONATE_LABEL": "Invítame a un café"
 }
