@@ -82,8 +82,7 @@
     "deploy": {
       "executor": "angular-cli-ghpages:deploy",
       "options": {
-        "baseHref": "https://www.polenmad.com",
-        "cname": "www.polenmad.com",
+        "baseHref": "/polenmad/",
         "name": "Raúl López",
         "email": "rjlopezmad@gmail.com"
       }
