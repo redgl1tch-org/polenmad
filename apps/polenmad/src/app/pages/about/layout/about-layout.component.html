@@ -1,14 +1,49 @@
-<ng-container *transloco="let t; read: 'about'">
-  <div class="container mx-auto px-4">
-    <div class="mt-5 justify-self-end">
-      <a href="https://www.buymeacoffee.com/rjlopez" target="_blank"
-        ><img
-          src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png"
-          alt="Buy Me A Coffee"
-      /></a>
-    </div>
-    <div [innerHTML]="t('WHY_THIS_APP__SECTION')"></div>
-    <div [innerHTML]="t('HOW_IT_WORKS__SECTION')"></div>
-    <div [innerHTML]="t('GREETINGS__SECTION')"></div>
-  </div>
-</ng-container>
+<article *transloco="let t; read: 'about'" class="space-y-8">
+  <section>
+    <h1 class="font-display text-xl font-bold text-tinta">
+      {{ t('WHY_TITLE') }}
+    </h1>
+    <p class="mt-2 max-w-prose text-sm leading-relaxed text-tinta">
+      {{ t('WHY_BODY') }}
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-lg font-semibold text-tinta">
+      {{ t('HOW_TITLE') }}
+    </h2>
+    <p class="mt-2 max-w-prose text-sm leading-relaxed text-tinta">
+      {{ t('HOW_BODY') }}
+    </p>
+  </section>
+
+  <section>
+    <h2 class="font-display text-lg font-semibold text-tinta">
+      {{ t('CREDITS_TITLE') }}
+    </h2>
+    <p class="mt-2 text-sm text-tinta">{{ t('CREDITS_ICONS') }}</p>
+    <p class="mt-1 text-sm text-tinta">
+      <a
+        class="text-azul underline"
+        href="https://www.flaticon.es/autores/freepik"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Freepik</a
+      >
+    </p>
+  </section>
+
+  <section class="border-t border-piedra pt-6">
+    <a
+      class="inline-block bg-tinta px-4 py-3 text-sm font-semibold text-niebla no-underline"
+      href="https://www.buymeacoffee.com/rjlopez"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {{ t('DONATE_LABEL') }}
+    </a>
+    <p class="mt-6 text-xs text-tinta/55">
+      Made with care by rjlopezdev from ToolKid
+    </p>
+  </section>
+</article>

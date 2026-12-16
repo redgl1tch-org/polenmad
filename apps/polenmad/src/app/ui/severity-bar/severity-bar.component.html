@@ -1,0 +1,14 @@
+<div
+  class="mb-4 flex h-2.5 overflow-hidden rounded-sm"
+  role="img"
+  [attr.aria-label]="'Resumen de niveles de polen'"
+>
+  @for (segment of segments; track segment.level) {
+    <div
+      class="h-full"
+      [class]="segment.className"
+      [style.flex]="segment.flex"
+      aria-hidden="true"
+    ></div>
+  }
+</div>

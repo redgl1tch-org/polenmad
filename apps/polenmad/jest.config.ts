@@ -15,7 +15,7 @@ export default {
     ],
   },
   transformIgnorePatterns: [
-    'node_modules/(?!.*\\.mjs$|@jsverse|@taiga-ui|@ngxs|@maskito|@ng-web-apis)',
+    'node_modules/(?!.*\\.mjs$|@jsverse|@ngxs)',
   ],
   snapshotSerializers: [
     'jest-preset-angular/build/serializers/no-ng-attributes',

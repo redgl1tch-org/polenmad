@@ -1,5 +1,9 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import {
+  onboardingCompleteGuard,
+  skipOnboardingIfCompleteGuard,
+} from './guards/onboarding-complete.guard';
 
 const ROUTES: Routes = [
   {
@@ -11,7 +15,16 @@ const ROUTES: Routes = [
         pathMatch: 'full',
       },
       {
+        path: 'onboarding',
+        canActivate: [skipOnboardingIfCompleteGuard],
+        loadChildren: () =>
+          import('./pages/onboarding/onboarding-page.module').then(
+            (m) => m.OnboardingPageModule
+          ),
+      },
+      {
         path: 'metrics',
+        canActivate: [onboardingCompleteGuard],
         loadChildren: () =>
           import('./pages/metrics/metrics-page.module').then(
             (m) => m.MetricsPageModule

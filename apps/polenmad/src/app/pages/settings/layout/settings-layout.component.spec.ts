@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
 import { Store } from '@ngxs/store';
 import { of } from 'rxjs';
 import { SettingsLayoutComponent } from './settings-layout.component';
@@ -12,7 +11,6 @@ describe('SettingsLayoutComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [SettingsLayoutComponent],
-      imports: [ReactiveFormsModule],
       providers: [
         {
           provide: Store,

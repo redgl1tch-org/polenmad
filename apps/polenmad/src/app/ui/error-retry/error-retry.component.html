@@ -1,0 +1,7 @@
+<div class="space-y-3 py-6">
+  <p class="text-sm text-tinta">{{ message }}</p>
+  <polenmad-primary-button
+    [label]="retryLabel"
+    (pressed)="retry.emit()"
+  ></polenmad-primary-button>
+</div>

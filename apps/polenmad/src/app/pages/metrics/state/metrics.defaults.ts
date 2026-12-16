@@ -5,4 +5,5 @@ export const METRICS_STATE__DEFAULTS: MetricsStateModel = {
     lastUpdated: 0,
     entries: [],
   },
+  status: 'idle',
 };

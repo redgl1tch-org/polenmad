@@ -1,0 +1,38 @@
+<div
+  class="flex items-center gap-3 border-t border-piedra py-3"
+  [class.cursor-pointer]="isInteractive"
+  [attr.role]="isInteractive ? 'button' : null"
+  [attr.tabindex]="isInteractive ? 0 : null"
+  [attr.aria-pressed]="isInteractive ? selected : null"
+  (click)="onActivate()"
+  (keydown.enter)="onActivate()"
+  (keydown.space)="$event.preventDefault(); onActivate()"
+>
+  <img
+    [src]="iconSrc"
+    [alt]=""
+    width="36"
+    height="36"
+    class="h-9 w-9 shrink-0 border border-piedra bg-cielo object-contain"
+  />
+  <div class="min-w-0 flex-1">
+    <div class="font-sans text-sm font-semibold text-tinta">{{ name }}</div>
+    @if (scientificName) {
+      <div class="text-xs text-tinta/60">{{ scientificName }}</div>
+    }
+  </div>
+  @if (levelLabel) {
+    <span class="shrink-0 font-display text-sm font-bold" [class]="levelClass">
+      {{ levelLabel }}
+    </span>
+  }
+  @if (isInteractive) {
+    <span
+      class="inline-block h-[18px] w-[18px] shrink-0 border-2"
+      [class.border-azul]="!!selected"
+      [class.bg-azul]="!!selected"
+      [class.border-piedra]="!selected"
+      aria-hidden="true"
+    ></span>
+  }
+</div>

@@ -1,0 +1,57 @@
+<div *transloco="let t" class="space-y-4">
+  <p class="font-display text-lg font-semibold text-tinta">PolenMAD</p>
+
+  @if (step === 1) {
+    <div>
+      <h1 class="!mt-2 font-display text-xl font-bold text-tinta">
+        {{ t('onboarding.TITLE_STEP1') }}
+      </h1>
+      <p class="mb-4 text-sm text-tinta/65">
+        {{ t('onboarding.HINT_STEP1') }}
+      </p>
+      @for (category of categories; track category.type) {
+        <polenmad-pollen-row
+          [name]="t('pollen.' + category.name)"
+          [iconSrc]="category.icon"
+          [selected]="isActive(category.type)"
+          (rowClick)="toggleType(category.type)"
+        ></polenmad-pollen-row>
+      }
+      <div class="pt-4">
+        <polenmad-primary-button
+          [label]="t('onboarding.CONTINUE')"
+          [disabled]="!hasActiveTypes"
+          (pressed)="continueToStep2()"
+        ></polenmad-primary-button>
+      </div>
+    </div>
+  } @else {
+    <div>
+      <h1 class="!mt-2 font-display text-xl font-bold text-tinta">
+        {{ t('onboarding.TITLE_STEP2') }}
+      </h1>
+      <p class="mb-4 text-sm text-tinta/65">
+        {{ t('onboarding.HINT_STEP2') }}
+      </p>
+      <div class="space-y-2">
+        @for (catcher of catcherRegions; track catcher.type) {
+          <button
+            type="button"
+            class="flex w-full items-center justify-between border border-piedra bg-niebla px-3 py-3 text-left text-sm text-tinta"
+            [class.border-azul]="region === catcher.type"
+            [class.border-2]="region === catcher.type"
+            (click)="selectRegion(catcher.type)"
+          >
+            {{ t('pollen.' + catcher.name) }}
+          </button>
+        }
+      </div>
+      <div class="pt-4">
+        <polenmad-primary-button
+          [label]="t('onboarding.SEE_REPORT')"
+          (pressed)="finish()"
+        ></polenmad-primary-button>
+      </div>
+    </div>
+  }
+</div>

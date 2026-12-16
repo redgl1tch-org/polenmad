@@ -1,0 +1,38 @@
+<header class="border-b border-piedra bg-niebla px-4 py-3">
+  <div class="mx-auto flex max-w-3xl items-baseline justify-between gap-4">
+    <a
+      routerLink="/metrics"
+      class="font-display text-lg font-semibold text-tinta no-underline"
+    >
+      PolenMAD
+    </a>
+    @if (showNav$ | async) {
+      <nav class="flex gap-3 text-sm text-azul">
+        <a
+          routerLink="/metrics"
+          routerLinkActive="font-semibold"
+          class="no-underline text-azul"
+        >
+          {{ 'TAB_METRICS' | transloco }}
+        </a>
+        <a
+          routerLink="/settings"
+          routerLinkActive="font-semibold"
+          class="no-underline text-azul"
+        >
+          {{ 'TAB_SETTINGS' | transloco }}
+        </a>
+        <a
+          routerLink="/about"
+          routerLinkActive="font-semibold"
+          class="no-underline text-azul"
+        >
+          {{ 'TAB_ABOUT' | transloco }}
+        </a>
+      </nav>
+    }
+  </div>
+</header>
+<main class="mx-auto max-w-3xl px-4 py-6">
+  <ng-content></ng-content>
+</main>

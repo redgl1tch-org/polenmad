@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Action, Selector, State, StateContext } from '@ngxs/store';
 import { MetricsService, PollenLevelType } from '@polenmad/data-access';
-import { tap } from 'rxjs';
+import { catchError, EMPTY, tap } from 'rxjs';
 import { SettingsStateModel } from '../../settings/state/settings.model';
 import { SettingsState } from '../../settings/state/settings.state';
 import { RetrieveMetrics } from './metrics.actions';
@@ -17,6 +17,11 @@ export class MetricsState {
   @Selector()
   static metrics(state: MetricsStateModel) {
     return state.metrics;
+  }
+
+  @Selector()
+  static status(state: MetricsStateModel) {
+    return state.status;
   }
 
   @Selector([MetricsState.metrics, SettingsState.pollenTypes])
@@ -45,13 +50,16 @@ export class MetricsState {
   constructor(private readonly metricsService: MetricsService) {}
 
   @Action(RetrieveMetrics)
-  retrieveMetrics(
-    ctx: StateContext<MetricsStateModel>,
-    action: RetrieveMetrics
-  ) {
+  retrieveMetrics(ctx: StateContext<MetricsStateModel>) {
+    ctx.patchState({ status: 'loading' });
     return this.metricsService.getMetrics().pipe(
       tap((metrics) => {
-        ctx.patchState({ metrics });
+        ctx.patchState({ metrics, status: 'success' });
+      }),
+      // Swallow after patching so NGXS does not surface an unhandled error.
+      catchError(() => {
+        ctx.patchState({ status: 'error' });
+        return EMPTY;
       })
     );
   }

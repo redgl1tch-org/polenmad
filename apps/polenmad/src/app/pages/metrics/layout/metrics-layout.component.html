@@ -1,12 +1,38 @@
-@if (alergies$ | async; as allergies) {
-  <div class="container mx-auto px-4" *transloco="let t; read: 'pollen'">
-    <h1>{{ t('METRICS__TITLE') }}</h1>
-    <div class="grid grid-cols-2 gap-4">
-      @for (entry of allergies; track entry) {
-        <polenmad-metric-card
-          [entry]="entry"
-        ></polenmad-metric-card>
+<div *transloco="let t; read: 'pollen'" class="space-y-2">
+  <p class="text-sm text-azul">
+    Hoy · {{ t((regionNameKey$ | async) || 'CIUU__NAME') }}
+  </p>
+  <h1 class="!mt-1 font-display text-xl font-bold text-tinta">
+    {{ t('METRICS__TITLE') }}
+  </h1>
+
+  @if ((status$ | async) === 'loading') {
+    <polenmad-loading-state></polenmad-loading-state>
+  } @else if ((status$ | async) === 'error') {
+    <polenmad-error-retry
+      message="No se pudo cargar el parte."
+      retryLabel="Reintentar"
+      (retry)="reload()"
+    ></polenmad-error-retry>
+  } @else if (alergies$ | async; as allergies) {
+    @if (allergies.length === 0) {
+      <polenmad-empty-hint
+        message="No hay alergias activas. Actívalas en Ajustes."
+        actionLabel="Ir a Ajustes"
+        actionLink="/settings"
+      ></polenmad-empty-hint>
+    } @else {
+      <polenmad-severity-bar
+        [levels]="(levels$ | async) || []"
+      ></polenmad-severity-bar>
+      @for (entry of allergies; track entry.value.type) {
+        <polenmad-pollen-row
+          [name]="t(nameKeyFor(entry.value.type))"
+          [iconSrc]="iconFor(entry.value.type)"
+          [level]="entry.value.polllenGrains.level"
+          [levelLabel]="entry.value.polllenGrains.level | pollenLevel"
+        ></polenmad-pollen-row>
       }
-    </div>
-  </div>
-}
+    }
+  }
+</div>

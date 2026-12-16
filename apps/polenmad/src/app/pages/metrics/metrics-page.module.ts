@@ -7,14 +7,14 @@ import { MetricsLayoutComponent } from './layout/metrics-layout.component';
 import { MetricsModule } from '../../modules/metrics/metrics.module';
 import { MetricsState } from './state/metrics.state';
 import { TranslocoModule } from '@jsverse/transloco';
-
-const OWN_MODULES = [MetricsModule];
+import { UiModule } from '../../ui/ui.module';
 
 @NgModule({
   declarations: [MetricsLayoutComponent],
   imports: [
     CommonModule,
-    ...OWN_MODULES,
+    MetricsModule,
+    UiModule,
     NgxsModule.forFeature([MetricsState]),
     MetricsPageRoutingModule,
     TranslocoModule,

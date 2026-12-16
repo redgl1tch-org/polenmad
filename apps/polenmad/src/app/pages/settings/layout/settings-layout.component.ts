@@ -1,86 +1,49 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import {
-  FormArray,
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import { Component } from '@angular/core';
 import { Store } from '@ngxs/store';
 import {
   CatcherRegionConfigMap,
   PollenCatcherRegionType,
   PollenCategoriesConfigMap,
+  PollenCategoryConfig,
   PollenCategoryType,
 } from '@polenmad/data-access';
 import { SetCatcherRegion, TogglePollenType } from '../state/settings.actions';
 import { SettingsState } from '../state/settings.state';
 
+const EXCLUDED_TYPES = new Set<PollenCategoryType>(['todos', 'unknown']);
+
 @Component({
-    selector: 'polenmad-settings-layout',
-    templateUrl: './settings-layout.component.html',
-    styleUrls: ['./settings-layout.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'polenmad-settings-layout',
+  templateUrl: './settings-layout.component.html',
+  styleUrls: ['./settings-layout.component.scss'],
+  standalone: false,
 })
-export class SettingsLayoutComponent implements OnInit {
-  settingsForm!: FormGroup;
-  catcherRegionOptions = Array.from(CatcherRegionConfigMap.values());
+export class SettingsLayoutComponent {
+  readonly categories: PollenCategoryConfig[] = Array.from(
+    PollenCategoriesConfigMap.values()
+  ).filter((config) => !EXCLUDED_TYPES.has(config.type));
 
-  constructor(
-    private readonly fb: FormBuilder,
-    private readonly store: Store
-  ) {}
+  readonly catcherRegions = Array.from(CatcherRegionConfigMap.values());
 
-  ngOnInit(): void {
-    this.buildForm();
-  }
+  constructor(private readonly store: Store) {}
 
-  get pollenTypes() {
-    return this.settingsForm.get('pollenTypes') as FormArray;
-  }
-
-  get region() {
-    return this.settingsForm.get('region') as FormControl;
-  }
-
-  get regionLabel() {
+  isActive(type: PollenCategoryType): boolean {
     return (
-      this.catcherRegionOptions.find(
-        (region) => region.type === this.region.value
-      )?.name || ''
+      this.store
+        .selectSnapshot(SettingsState.pollenTypes)
+        .find((item) => item.type === type)?.active === true
     );
   }
 
-  private buildForm() {
-    const pollenTypesSettings = this.store.selectSnapshot(
-      SettingsState.pollenTypes
-    );
-    const regionSettings = this.store.selectSnapshot(SettingsState.region);
-    this.settingsForm = this.fb.group({
-      pollenTypes: this.fb.array([]),
-      region: [regionSettings || 'ciuu', Validators.required],
-    });
-    PollenCategoriesConfigMap.forEach((config) => {
-      this.pollenTypes.push(
-        this.fb.group({
-          type: [config.type],
-          name: [config.name],
-          active: [
-            pollenTypesSettings.find(
-              (settings) => settings.type === config.type
-            )?.active || false,
-          ],
-        })
-      );
-    });
+  get region(): PollenCatcherRegionType {
+    return this.store.selectSnapshot(SettingsState.region);
   }
 
-  onPollenTypeChanges(type: PollenCategoryType) {
+  toggleType(type: PollenCategoryType) {
     this.store.dispatch(new TogglePollenType(type));
   }
 
-  onCatcherRegionChanges() {
-    this.store.dispatch(new SetCatcherRegion(this.region.value));
+  selectRegion(region: PollenCatcherRegionType) {
+    this.store.dispatch(new SetCatcherRegion(region));
   }
 }

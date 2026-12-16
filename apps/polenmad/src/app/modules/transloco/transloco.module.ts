@@ -55,6 +55,7 @@ export class TranslocoHttpLoader implements TranslocoLoader {
     { provide: TRANSLOCO_SCOPE, useValue: 'pollen', multi: true },
     { provide: TRANSLOCO_SCOPE, useValue: 'settings', multi: true },
     { provide: TRANSLOCO_SCOPE, useValue: 'about', multi: true },
+    { provide: TRANSLOCO_SCOPE, useValue: 'onboarding', multi: true },
   ],
 })
 export class TranslocoRootModule {}

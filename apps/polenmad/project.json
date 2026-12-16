@@ -22,19 +22,11 @@
         "inlineStyleLanguage": "scss",
         "assets": [
           "apps/polenmad/src/favicon.ico",
-          "apps/polenmad/src/assets",
-          {
-            "glob": "**/*",
-            "input": "node_modules/@taiga-ui/icons/src",
-            "output": "assets/taiga-ui/icons"
-          }
+          "apps/polenmad/src/assets"
         ],
         "styles": [
           "apps/polenmad/src/reset.css",
-          "apps/polenmad/src/styles.scss",
-          "node_modules/@taiga-ui/legacy/styles/taiga-ui-global.less",
-          "node_modules/@taiga-ui/styles/taiga-ui-theme.less",
-          "node_modules/@taiga-ui/styles/taiga-ui-fonts.less"
+          "apps/polenmad/src/styles.scss"
         ],
         "scripts": []
       },
