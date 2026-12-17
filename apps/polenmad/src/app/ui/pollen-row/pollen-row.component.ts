@@ -27,16 +27,18 @@ export class PollenRowComponent {
     return this.selected !== undefined;
   }
 
-  get levelClass(): string {
+  get levelChipClass(): string {
     switch (this.level) {
       case 'very_high':
-        return 'text-muy-alto';
+        return 'bg-sev-very-high text-tinta';
       case 'high':
-        return 'text-polen';
+        return 'bg-sev-high text-tinta';
       case 'medium':
-        return 'text-azul';
+        return 'bg-sev-medium text-tinta';
+      case 'low':
+        return 'bg-sev-low text-tinta';
       default:
-        return 'text-tinta/55';
+        return 'bg-hoja text-tinta/70';
     }
   }
 

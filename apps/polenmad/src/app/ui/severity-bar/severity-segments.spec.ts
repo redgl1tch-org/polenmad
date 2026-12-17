@@ -9,7 +9,7 @@ describe('buildSeveritySegments', () => {
     const segs = buildSeveritySegments(['very_high', 'high', 'high', 'low']);
     expect(segs.find((s) => s.level === 'high')?.flex).toBe(2);
     expect(segs.find((s) => s.level === 'very_high')?.className).toContain(
-      'muy-alto'
+      'sev-very-high'
     );
   });
 });

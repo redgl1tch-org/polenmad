@@ -1,21 +1,21 @@
 <div *transloco="let t" class="space-y-4">
-  <h1 class="font-display text-xl font-bold text-tinta">
+  <h1 class="font-display text-2xl font-bold text-tinta">
     {{ t('settings.PAGE__TITLE') }}
   </h1>
 
   <div
     role="tablist"
     [attr.aria-label]="t('settings.PAGE__TITLE')"
-    class="flex border-b border-piedra"
+    class="flex gap-2 rounded-full bg-hoja p-1"
   >
     <button
       type="button"
       role="tab"
-      class="border-b-2 px-3 py-2 font-sans text-sm text-tinta/70"
-      [class.border-azul]="activeTab === 'pollen'"
-      [class.text-azul]="activeTab === 'pollen'"
-      [class.font-semibold]="activeTab === 'pollen'"
-      [class.border-transparent]="activeTab !== 'pollen'"
+      class="flex-1 rounded-full px-3 py-2 font-sans text-sm text-tinta/70"
+      [class.bg-petalo]="activeTab === 'pollen'"
+      [class.text-menta]="activeTab === 'pollen'"
+      [class.font-bold]="activeTab === 'pollen'"
+      [class.shadow-sm]="activeTab === 'pollen'"
       [attr.aria-selected]="activeTab === 'pollen'"
       (click)="selectTab('pollen')"
     >
@@ -24,11 +24,11 @@
     <button
       type="button"
       role="tab"
-      class="border-b-2 px-3 py-2 font-sans text-sm text-tinta/70"
-      [class.border-azul]="activeTab === 'region'"
-      [class.text-azul]="activeTab === 'region'"
-      [class.font-semibold]="activeTab === 'region'"
-      [class.border-transparent]="activeTab !== 'region'"
+      class="flex-1 rounded-full px-3 py-2 font-sans text-sm text-tinta/70"
+      [class.bg-petalo]="activeTab === 'region'"
+      [class.text-menta]="activeTab === 'region'"
+      [class.font-bold]="activeTab === 'region'"
+      [class.shadow-sm]="activeTab === 'region'"
       [attr.aria-selected]="activeTab === 'region'"
       (click)="selectTab('region')"
     >
@@ -52,9 +52,9 @@
       @for (catcher of catcherRegions; track catcher.type) {
         <button
           type="button"
-          class="flex w-full items-center justify-between border border-piedra bg-niebla px-3 py-3 text-left text-sm text-tinta"
-          [class.border-azul]="region === catcher.type"
-          [class.border-2]="region === catcher.type"
+          class="flex w-full items-center justify-between rounded-2xl bg-petalo px-4 py-3 text-left text-sm font-semibold text-tinta shadow-sm shadow-tinta/5"
+          [class.ring-2]="region === catcher.type"
+          [class.ring-menta]="region === catcher.type"
           (click)="selectRegion(catcher.type)"
         >
           {{ t('pollen.' + catcher.name) }}

@@ -1,6 +1,8 @@
 <div
-  class="flex items-center gap-3 border-t border-piedra py-3"
+  class="mb-2 flex items-center gap-3 rounded-2xl bg-petalo px-3 py-3 shadow-sm shadow-tinta/5"
   [class.cursor-pointer]="isInteractive"
+  [class.ring-2]="isInteractive && selected"
+  [class.ring-menta]="isInteractive && selected"
   [attr.role]="isInteractive ? 'button' : null"
   [attr.tabindex]="isInteractive ? 0 : null"
   [attr.aria-pressed]="isInteractive ? selected : null"
@@ -13,25 +15,29 @@
     [alt]=""
     width="36"
     height="36"
-    class="h-9 w-9 shrink-0 border border-piedra bg-cielo object-contain"
+    class="h-9 w-9 shrink-0 rounded-xl bg-hoja object-contain p-0.5"
   />
   <div class="min-w-0 flex-1">
     <div class="font-sans text-sm font-semibold text-tinta">{{ name }}</div>
     @if (scientificName) {
-      <div class="text-xs text-tinta/60">{{ scientificName }}</div>
+      <div class="text-xs text-tinta/55">{{ scientificName }}</div>
     }
   </div>
   @if (levelLabel) {
-    <span class="shrink-0 font-display text-sm font-bold" [class]="levelClass">
+    <span
+      class="shrink-0 rounded-full px-2.5 py-1 font-display text-xs font-bold"
+      [class]="levelChipClass"
+    >
       {{ levelLabel }}
     </span>
   }
   @if (isInteractive) {
     <span
-      class="inline-block h-[18px] w-[18px] shrink-0 border-2"
-      [class.border-azul]="!!selected"
-      [class.bg-azul]="!!selected"
-      [class.border-piedra]="!selected"
+      class="inline-block h-5 w-5 shrink-0 rounded-full border-2"
+      [class.border-menta]="!!selected"
+      [class.bg-menta]="!!selected"
+      [class.border-hoja]="!selected"
+      [class.bg-petalo]="!selected"
       aria-hidden="true"
     ></span>
   }

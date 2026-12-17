@@ -1,30 +1,30 @@
 <article *transloco="let t; read: 'about'" class="space-y-8">
-  <section>
-    <h1 class="font-display text-xl font-bold text-tinta">
+  <section class="rounded-3xl bg-petalo p-5 shadow-sm shadow-tinta/5">
+    <h1 class="font-display text-2xl font-bold text-tinta">
       {{ t('WHY_TITLE') }}
     </h1>
-    <p class="mt-2 max-w-prose text-sm leading-relaxed text-tinta">
+    <p class="mt-2 max-w-prose text-sm leading-relaxed text-tinta/80">
       {{ t('WHY_BODY') }}
     </p>
   </section>
 
-  <section>
-    <h2 class="font-display text-lg font-semibold text-tinta">
+  <section class="rounded-3xl bg-petalo p-5 shadow-sm shadow-tinta/5">
+    <h2 class="font-display text-lg font-bold text-tinta">
       {{ t('HOW_TITLE') }}
     </h2>
-    <p class="mt-2 max-w-prose text-sm leading-relaxed text-tinta">
+    <p class="mt-2 max-w-prose text-sm leading-relaxed text-tinta/80">
       {{ t('HOW_BODY') }}
     </p>
   </section>
 
-  <section>
-    <h2 class="font-display text-lg font-semibold text-tinta">
+  <section class="rounded-3xl bg-petalo p-5 shadow-sm shadow-tinta/5">
+    <h2 class="font-display text-lg font-bold text-tinta">
       {{ t('CREDITS_TITLE') }}
     </h2>
-    <p class="mt-2 text-sm text-tinta">{{ t('CREDITS_ICONS') }}</p>
-    <p class="mt-1 text-sm text-tinta">
+    <p class="mt-2 text-sm text-tinta/80">{{ t('CREDITS_ICONS') }}</p>
+    <p class="mt-1 text-sm">
       <a
-        class="text-azul underline"
+        class="font-semibold text-menta no-underline"
         href="https://www.flaticon.es/autores/freepik"
         target="_blank"
         rel="noopener noreferrer"
@@ -33,16 +33,16 @@
     </p>
   </section>
 
-  <section class="border-t border-piedra pt-6">
+  <section class="pt-2">
     <a
-      class="inline-block bg-tinta px-4 py-3 text-sm font-semibold text-niebla no-underline"
+      class="inline-block rounded-full bg-menta px-5 py-3 text-sm font-bold text-petalo no-underline"
       href="https://www.buymeacoffee.com/rjlopez"
       target="_blank"
       rel="noopener noreferrer"
     >
       {{ t('DONATE_LABEL') }}
     </a>
-    <p class="mt-6 text-xs text-tinta/55">
+    <p class="mt-6 text-xs text-tinta/50">
       Made with care by rjlopezdev from ToolKid
     </p>
   </section>

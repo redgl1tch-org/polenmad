@@ -1,10 +1,10 @@
 import { PollenLevelType } from '@polenmad/data-access';
 
 const LEVEL_CLASS: Record<PollenLevelType, string> = {
-  very_high: 'bg-muy-alto',
-  high: 'bg-polen',
-  medium: 'bg-azul',
-  low: 'bg-piedra',
+  very_high: 'bg-sev-very-high',
+  high: 'bg-sev-high',
+  medium: 'bg-sev-medium',
+  low: 'bg-sev-low',
 };
 
 export interface SeveritySegment {
